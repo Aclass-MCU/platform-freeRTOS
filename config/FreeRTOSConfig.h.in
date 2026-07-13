@@ -1,0 +1,89 @@
+/*
+ * FreeRTOS 配置文件 — 由 CMake 从 FreeRTOSConfig.h.in 生成
+ * 所有可调参数由 freeRTOS_config.cmake 控制。
+ */
+
+#ifndef FREERTOS_CONFIG_H
+#define FREERTOS_CONFIG_H
+
+/* ── 系统时钟 ────────────────────────────────────── */
+#define configCPU_CLOCK_HZ              @FREERTOS_CPU_CLOCK_HZ@
+#define configSYSTICK_CLOCK_HZ          (configCPU_CLOCK_HZ / 8)
+#define configTICK_RATE_HZ              @FREERTOS_TICK_RATE_HZ@
+
+/* ── 内核参数 ────────────────────────────────────── */
+#define configMAX_PRIORITIES            @FREERTOS_MAX_PRIORITIES@
+#define configMINIMAL_STACK_SIZE        @FREERTOS_MINIMAL_STACK_SIZE@
+#define configTOTAL_HEAP_SIZE           @FREERTOS_TOTAL_HEAP_SIZE@
+#define configMAX_TASK_NAME_LEN         @FREERTOS_MAX_TASK_NAME_LEN@
+#define configUSE_16_BIT_TICKS          @FREERTOS_USE_16_BIT_TICKS@
+#define configIDLE_SHOULD_YIELD         @FREERTOS_IDLE_SHOULD_YIELD@
+
+/* ── 功能开关 ────────────────────────────────────── */
+#define configUSE_PREEMPTION            @FREERTOS_USE_PREEMPTION@
+#define configUSE_TICKLESS_IDLE         @FREERTOS_USE_TICKLESS_IDLE@
+#define configUSE_TASK_NOTIFICATIONS    @FREERTOS_USE_TASK_NOTIFICATIONS@
+#define configUSE_TRACE_FACILITY        @FREERTOS_USE_TRACE_FACILITY@
+#define configUSE_STATS_FORMATTING_FUNCTIONS @FREERTOS_USE_STATS_FORMATTING@
+#define configUSE_CO_ROUTINES           @FREERTOS_USE_CO_ROUTINES@
+#define configUSE_APPLICATION_TASK_TAG  @FREERTOS_USE_APPLICATION_TASK_TAG@
+
+/* ── Hook 开关 ───────────────────────────────────── */
+#define configUSE_IDLE_HOOK             @FREERTOS_USE_IDLE_HOOK@
+#define configUSE_TICK_HOOK             @FREERTOS_USE_TICK_HOOK@
+#define configUSE_MALLOC_FAILED_HOOK    @FREERTOS_USE_MALLOC_FAILED_HOOK@
+#define configUSE_DAEMON_TASK_STARTUP_HOOK @FREERTOS_USE_DAEMON_TASK_STARTUP_HOOK@
+
+/* ── 软件定时器 ──────────────────────────────────── */
+#define configUSE_TIMERS                @FREERTOS_USE_TIMERS@
+#define configTIMER_TASK_PRIORITY       @FREERTOS_TIMER_TASK_PRIORITY@
+#define configTIMER_QUEUE_LENGTH        @FREERTOS_TIMER_QUEUE_LENGTH@
+#define configTIMER_TASK_STACK_DEPTH    @FREERTOS_TIMER_TASK_STACK_DEPTH@
+
+/* ── 内存管理 ────────────────────────────────────── */
+#define configSUPPORT_DYNAMIC_ALLOCATION @FREERTOS_SUPPORT_DYNAMIC_ALLOCATION@
+#define configSUPPORT_STATIC_ALLOCATION @FREERTOS_SUPPORT_STATIC_ALLOCATION@
+#define configAPPLICATION_ALLOCATED_HEAP @FREERTOS_APPLICATION_ALLOCATED_HEAP@
+
+/* ── IPC ─────────────────────────────────────────── */
+#define configUSE_COUNTING_SEMAPHORES   @FREERTOS_USE_COUNTING_SEMAPHORES@
+#define configUSE_MUTEXES               @FREERTOS_USE_MUTEXES@
+#define configUSE_RECURSIVE_MUTEXES     @FREERTOS_USE_RECURSIVE_MUTEXES@
+#define configUSE_QUEUE_SETS            @FREERTOS_USE_QUEUE_SETS@
+
+/* ── 中断嵌套 ────────────────────────────────────── */
+#define configKERNEL_INTERRUPT_PRIORITY         ( configLIBRARY_LOWEST_INTERRUPT_PRIORITY << ( 8 - configPRIO_BITS ) )
+#define configMAX_SYSCALL_INTERRUPT_PRIORITY    ( configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY << ( 8 - configPRIO_BITS ) )
+
+/* ── 断言 ────────────────────────────────────────── */
+#define configASSERT(x)                 if((x) == 0) { taskDISABLE_INTERRUPTS(); for(;;); }
+
+/* ── API 选择（INCLUDE_*）─────────────────────────── */
+#define INCLUDE_vTaskPrioritySet         @FREERTOS_INCLUDE_vTaskPrioritySet@
+#define INCLUDE_uxTaskPriorityGet        @FREERTOS_INCLUDE_uxTaskPriorityGet@
+#define INCLUDE_vTaskDelete              @FREERTOS_INCLUDE_vTaskDelete@
+#define INCLUDE_vTaskSuspend             @FREERTOS_INCLUDE_vTaskSuspend@
+#define INCLUDE_xTaskDelayUntil          @FREERTOS_INCLUDE_xTaskDelayUntil@
+#define INCLUDE_vTaskDelay               @FREERTOS_INCLUDE_vTaskDelay@
+#define INCLUDE_xTaskGetSchedulerState   @FREERTOS_INCLUDE_xTaskGetSchedulerState@
+#define INCLUDE_xTaskGetCurrentTaskHandle @FREERTOS_INCLUDE_xTaskGetCurrentTaskHandle@
+#define INCLUDE_uxTaskGetStackHighWaterMark @FREERTOS_INCLUDE_uxTaskGetStackHighWaterMark@
+#define INCLUDE_xTaskGetIdleTaskHandle   @FREERTOS_INCLUDE_xTaskGetIdleTaskHandle@
+#define INCLUDE_eTaskGetState            @FREERTOS_INCLUDE_eTaskGetState@
+#define INCLUDE_xTimerPendFunctionCall   @FREERTOS_INCLUDE_xTimerPendFunctionCall@
+#define INCLUDE_xSemaphoreGetMutexHolder @FREERTOS_INCLUDE_xSemaphoreGetMutexHolder@
+#define INCLUDE_xTaskAbortDelay          @FREERTOS_INCLUDE_xTaskAbortDelay@
+
+/* ── ARM Cortex-M 特定 ──────────────────────────── */
+#define configPRIO_BITS                          @FREERTOS_PRIO_BITS@
+#define configLIBRARY_LOWEST_INTERRUPT_PRIORITY  @FREERTOS_LIBRARY_LOWEST_INTERRUPT_PRIORITY@
+#define configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY @FREERTOS_LIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY@
+
+extern void vApplicationMallocFailedHook(void);
+
+#define vPortSVCHandler      @FREERTOS_SVC_HANDLER@
+#define xPortPendSVHandler   @FREERTOS_PENDSV_HANDLER@
+#define xPortSysTickHandler  @FREERTOS_SYSTICK_HANDLER@
+
+
+#endif /* FREERTOS_CONFIG_H */
