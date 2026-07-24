@@ -18,6 +18,7 @@ set(FREERTOS_USE_16_BIT_TICKS                   0           CACHE BOOL   "" FORC
 set(FREERTOS_IDLE_SHOULD_YIELD                  1           CACHE BOOL   "" FORCE)
 
 # ── 功能开关 ──────────────────────────────────────────
+set(FREERTOS_CHECK_FOR_STACK_OVERFLOW           0           CACHE STRING "" FORCE)
 set(FREERTOS_USE_PREEMPTION                     1           CACHE BOOL   "" FORCE)
 set(FREERTOS_USE_TICKLESS_IDLE                  0           CACHE BOOL   "" FORCE)
 set(FREERTOS_USE_TASK_NOTIFICATIONS             1           CACHE BOOL   "" FORCE)

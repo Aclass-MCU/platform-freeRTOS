@@ -20,6 +20,7 @@
 #define configIDLE_SHOULD_YIELD         @FREERTOS_IDLE_SHOULD_YIELD@
 
 /* ── 功能开关 ────────────────────────────────────── */
+#define configCHECK_FOR_STACK_OVERFLOW  @FREERTOS_CHECK_FOR_STACK_OVERFLOW@
 #define configUSE_PREEMPTION            @FREERTOS_USE_PREEMPTION@
 #define configUSE_TICKLESS_IDLE         @FREERTOS_USE_TICKLESS_IDLE@
 #define configUSE_TASK_NOTIFICATIONS    @FREERTOS_USE_TASK_NOTIFICATIONS@
